@@ -1,0 +1,23 @@
+{
+  "domain": "kamera_ptz",
+  "name": "Kamera PTZ (Tuya)",
+  "after_dependencies": [
+    "tuya"
+  ],
+  "codeowners": [
+    "@Webdroonix"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "camera",
+    "ffmpeg",
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/Webdroonix/ha-kamera-ptz",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/Webdroonix/ha-kamera-ptz/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

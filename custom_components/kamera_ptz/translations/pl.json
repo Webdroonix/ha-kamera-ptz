@@ -1,0 +1,110 @@
+{
+  "title": "Kamera PTZ",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kamera PTZ",
+        "data": {
+          "powrot_min": "Auto-powrót po (minut, 0 = wyłączony)"
+        },
+        "data_description": {
+          "powrot_min": "Po tylu minutach od ostatniego obrotu kamera sama wraca do pozycji domowej."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Kamera PTZ jest już dodana – obsługuje wszystkie kamery Tuya z obrotem."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kamera PTZ",
+        "data": {
+          "powrot_min": "Auto-powrót po (minut, 0 = wyłączony)"
+        },
+        "data_description": {
+          "powrot_min": "Po tylu minutach od ostatniego obrotu kamera sama wraca do pozycji domowej."
+        }
+      }
+    }
+  },
+  "services": {
+    "obroc": {
+      "name": "Obróć kamerę",
+      "description": "Obraca kamerę Tuya w podanym kierunku przez podany czas.",
+      "fields": {
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Kamera Tuya z obrotem (z integracji Tuya)."
+        },
+        "kierunek": {
+          "name": "Kierunek",
+          "description": "W którą stronę obrócić."
+        },
+        "czas": {
+          "name": "Czas",
+          "description": "Jak długo kręcić silnikiem (0,1 s ≈ 10°)."
+        },
+        "auto_powrot": {
+          "name": "Auto-powrót",
+          "description": "Czy po tym obrocie wolno wrócić samemu (gdy auto-powrót jest włączony w opcjach)."
+        }
+      }
+    },
+    "stop": {
+      "name": "Zatrzymaj obrót",
+      "description": "Zatrzymuje silnik kamery.",
+      "fields": {
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Kamera Tuya z obrotem (z integracji Tuya)."
+        }
+      }
+    },
+    "kalibruj": {
+      "name": "Kalibruj",
+      "description": "Kamera robi pełny obrót kalibracyjny i wraca na środek.",
+      "fields": {
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Kamera Tuya z obrotem (z integracji Tuya)."
+        }
+      }
+    },
+    "wroc": {
+      "name": "Wróć do pozycji domowej",
+      "description": "Cofa wszystkie obroty zrobione od ustawienia pozycji domowej.",
+      "fields": {
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Kamera Tuya z obrotem (z integracji Tuya)."
+        }
+      }
+    },
+    "ustaw_dom": {
+      "name": "Ustaw pozycję domową",
+      "description": "Obecny widok staje się pozycją domową.",
+      "fields": {
+        "entity_id": {
+          "name": "Kamera",
+          "description": "Kamera Tuya z obrotem (z integracji Tuya)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "kierunek": {
+      "options": {
+        "gora": "Góra",
+        "gora_prawo": "Góra-prawo",
+        "prawo": "Prawo",
+        "dol_prawo": "Dół-prawo",
+        "dol": "Dół",
+        "dol_lewo": "Dół-lewo",
+        "lewo": "Lewo",
+        "gora_lewo": "Góra-lewo"
+      }
+    }
+  }
+}

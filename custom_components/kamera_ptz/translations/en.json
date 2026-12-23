@@ -1,0 +1,110 @@
+{
+  "title": "PTZ Camera",
+  "config": {
+    "step": {
+      "user": {
+        "title": "PTZ Camera",
+        "data": {
+          "powrot_min": "Auto-return after (minutes, 0 = off)"
+        },
+        "data_description": {
+          "powrot_min": "After this many minutes since the last move the camera returns to its home position."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "PTZ Camera is already added – it handles every Tuya camera with pan/tilt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PTZ Camera",
+        "data": {
+          "powrot_min": "Auto-return after (minutes, 0 = off)"
+        },
+        "data_description": {
+          "powrot_min": "After this many minutes since the last move the camera returns to its home position."
+        }
+      }
+    }
+  },
+  "services": {
+    "obroc": {
+      "name": "Move camera",
+      "description": "Pans/tilts a Tuya camera in the given direction for the given time.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "Tuya pan/tilt camera (from the Tuya integration)."
+        },
+        "kierunek": {
+          "name": "Direction",
+          "description": "Which way to move."
+        },
+        "czas": {
+          "name": "Time",
+          "description": "How long to run the motor (0.1 s ≈ 10°)."
+        },
+        "auto_powrot": {
+          "name": "Auto-return",
+          "description": "Allow returning home after this move (when auto-return is on in options)."
+        }
+      }
+    },
+    "stop": {
+      "name": "Stop",
+      "description": "Stops the camera motor.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "Tuya pan/tilt camera (from the Tuya integration)."
+        }
+      }
+    },
+    "kalibruj": {
+      "name": "Calibrate",
+      "description": "The camera runs its calibration sweep and returns to centre.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "Tuya pan/tilt camera (from the Tuya integration)."
+        }
+      }
+    },
+    "wroc": {
+      "name": "Return home",
+      "description": "Undoes every move made since the home position was set.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "Tuya pan/tilt camera (from the Tuya integration)."
+        }
+      }
+    },
+    "ustaw_dom": {
+      "name": "Set home position",
+      "description": "The current view becomes the home position.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "Tuya pan/tilt camera (from the Tuya integration)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "kierunek": {
+      "options": {
+        "gora": "Up",
+        "gora_prawo": "Up-right",
+        "prawo": "Right",
+        "dol_prawo": "Down-right",
+        "dol": "Down",
+        "dol_lewo": "Down-left",
+        "lewo": "Left",
+        "gora_lewo": "Up-left"
+      }
+    }
+  }
+}
